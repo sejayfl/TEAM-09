@@ -1,4 +1,5 @@
 package UI;
+import discovery.Discovery;
 import java.util.*;
 
 public class MainMenu{
@@ -8,6 +9,7 @@ public class MainMenu{
    }
    
    public void run(){
+      Discovery rec = new Discovery();
       int option = 0;
       System.out.println("WELCOME TO LIBRARY AND DIGITAL ARCHIVE MANAGEMENT SYSTEM");
       
@@ -35,6 +37,7 @@ public class MainMenu{
             case 3:
                break;
             case 4:
+               rec.run();
                break;
             case 0:
                System.out.println("Goodbye!");
