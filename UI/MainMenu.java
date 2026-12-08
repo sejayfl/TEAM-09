@@ -11,9 +11,9 @@ public class MainMenu{
    public void run(){
       Discovery rec = new Discovery();
       int option = 0;
-      System.out.println("WELCOME TO LIBRARY AND DIGITAL ARCHIVE MANAGEMENT SYSTEM");
-      
+            
       while(true){
+         System.out.println("WELCOME TO LIBRARY AND DIGITAL ARCHIVE MANAGEMENT SYSTEM");
          System.out.println("1 -> Catalog  "+
                           "\n2 -> Reservations"+
                           "\n3 -> Borrowing & returns"+  
@@ -24,7 +24,7 @@ public class MainMenu{
          try{
             option = scan.nextInt();
          }catch(InputMismatchException e){
-            System.out.println("Invalid input!");
+            System.out.println("\nInvalid input!\n");
             scan.nextLine();
             continue;
          }
@@ -42,6 +42,9 @@ public class MainMenu{
             case 0:
                System.out.println("Goodbye!");
                System.exit(0);
+               break;
+            default:
+               System.out.println("\nInvalid input!\n");
          }
       }
    }
