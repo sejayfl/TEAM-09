@@ -9,25 +9,21 @@ public class CatalogMenu {
     private Catalog catalog;
     private Scanner sc;
 
-    public CatalogMenu() {
-        catalog = new Catalog();
-        sc = new Scanner(System.in);
+    public CatalogMenu(Catalog catalog, Scanner sc) {
+        this.catalog = catalog;
+        this.sc = sc;
+    }
 
-        // Sample books
-        catalog.addBook(new Book(
-            101, "Noli Me Tangere", "Jose Rizal",
-            new ArrayList<>(java.util.Arrays.asList("History", "Classic"))
-        ));
+    // For independent testing
+    public static void main(String[] args) {
 
-        catalog.addBook(new Book(
-            105, "El Filibusterismo", "Jose Rizal",
-            new ArrayList<>(java.util.Arrays.asList("History", "Novel"))
-        ));
+        Scanner sc = new Scanner(System.in);
+        Catalog catalog = new Catalog();
 
-        catalog.addBook(new Book(
-            103, "The Little Prince", "Antoine de Saint-Exupery",
-            new ArrayList<>(java.util.Arrays.asList("Fantasy", "Adventure"))
-        ));
+        CatalogMenu menu = new CatalogMenu(catalog, sc);
+
+        menu.addSampleBooks();
+        menu.run();
     }
 
     public void run() {
@@ -35,8 +31,9 @@ public class CatalogMenu {
         int choice;
 
         do {
+
             System.out.println("\n================================");
-            System.out.println("       LIBRARY CATALOG");
+            System.out.println("         LIBRARY CATALOG");
             System.out.println("================================");
             System.out.println("1. Add Book");
             System.out.println("2. Display All Books");
@@ -44,7 +41,7 @@ public class CatalogMenu {
             System.out.println("4. Sort Books");
             System.out.println("5. Compare Sorting Algorithms");
             System.out.println("6. Display Books Using BST");
-            System.out.println("0. Exit");
+            System.out.println("0. Back to Main Menu");
             System.out.println("================================");
 
             choice = readInt("Enter your choice: ");
@@ -56,15 +53,15 @@ public class CatalogMenu {
                     break;
 
                 case 2:
-                    catalog.displayBooks();
+                    displayBooks(catalog.getAllBooks());
                     break;
 
                 case 3:
-                    searchMenu();
+                    searchBook();
                     break;
 
                 case 4:
-                    sortMenu();
+                    sortBooks();
                     break;
 
                 case 5:
@@ -72,80 +69,133 @@ public class CatalogMenu {
                     break;
 
                 case 6:
-                    catalog.searchBST(0); // No search is performed here.
-                    System.out.println("\nBooks in accession-number order:");
-                    catalog.displaySortedBooks(catalog.inOrderBooks());
+                    displayBooks(catalog.inOrderBooks());
                     break;
 
                 case 0:
-                    System.out.println("Exiting Catalog...");
+                    System.out.println("Returning to Main Menu...");
                     break;
 
                 default:
-                    System.out.println("Invalid choice. Try again.");
+                    System.out.println("Invalid choice.");
             }
 
         } while (choice != 0);
     }
 
-    // =====================================
-    // ADD BOOK
-    // =====================================
+    // SAMPLE BOOKS
+    public void addSampleBooks() {
 
+        catalog.addBook(new Book(
+            101,
+            "Noli Me Tangere",
+            "Jose Rizal",
+            makeTags("Classic", "Philippine Literature")
+        ));
+
+        catalog.addBook(new Book(
+            105,
+            "El Filibusterismo",
+            "Jose Rizal",
+            makeTags("Classic", "Historical")
+        ));
+
+        catalog.addBook(new Book(
+            103,
+            "The Little Prince",
+            "Antoine de Saint-Exupery",
+            makeTags("Fiction", "Adventure")
+        ));
+    }
+
+    private ArrayList<String> makeTags(String... values) {
+
+        ArrayList<String> tags = new ArrayList<>();
+
+        for (String value : values) {
+            tags.add(value);
+        }
+
+        return tags;
+    }
+
+    // ADD BOOK
     private void addBook() {
 
         System.out.println("\n===== ADD NEW BOOK =====");
 
-        int id = readInt("Enter accession number: ");
+        int id = readInt("Enter Book ID: ");
 
-        System.out.print("Enter book title: ");
+        System.out.print("Enter Book Title: ");
         String title = sc.nextLine().trim();
 
-        System.out.print("Enter author: ");
+        System.out.print("Enter Author: ");
         String author = sc.nextLine().trim();
 
-        System.out.print("Enter tags separated by commas: ");
-        String tagInput = sc.nextLine();
-
-        if (title.isEmpty() || author.isEmpty() || tagInput.trim().isEmpty()) {
-            System.out.println("Book information cannot be empty.");
+        if (title.isEmpty() || author.isEmpty()) {
+            System.out.println("Title and author cannot be empty.");
             return;
         }
 
+        System.out.print("Enter Tags separated by commas: ");
+        String tagInput = sc.nextLine();
+
         ArrayList<String> tags = new ArrayList<>();
 
-        String[] tagArray = tagInput.split(",");
+        String[] tagParts = tagInput.split(",");
 
-        for (String tag : tagArray) {
+        for (String tag : tagParts) {
+
             if (!tag.trim().isEmpty()) {
                 tags.add(tag.trim());
             }
         }
 
-        if (id <= 0 || tags.isEmpty()) {
-            System.out.println("Invalid accession number or tags.");
+        Book book = new Book(id, title, author, tags);
+
+        if (catalog.addBook(book)) {
+            System.out.println("Book successfully added!");
+        } else {
+            System.out.println("Book ID already exists.");
+        }
+    }
+
+    // DISPLAY BOOKS
+    private void displayBooks(Book[] books) {
+
+        System.out.println("\n===== BOOK COLLECTION =====");
+
+        if (books.length == 0) {
+            System.out.println("No books found.");
             return;
         }
 
-        Book book = new Book(id, title, author, tags);
+        for (Book book : books) {
 
-        catalog.addBook(book);
+            System.out.println("----------------------------");
+            book.displayInfo();
+        }
+
+        System.out.println("----------------------------");
+        System.out.println("Total Books: " + books.length);
     }
 
-    // =====================================
-    // SEARCH MENU
-    // =====================================
+    // SEARCH BOOK
+    private void searchBook() {
 
-    private void searchMenu() {
+        if (catalog.getBookCount() == 0) {
+            System.out.println("Catalog is empty.");
+            return;
+        }
 
         System.out.println("\n===== SEARCH BOOK =====");
         System.out.println("1. Sequential Search");
         System.out.println("2. Iterative Binary Search");
         System.out.println("3. Recursive Binary Search");
-        System.out.println("4. Binary Search Tree Search");
+        System.out.println("4. Binary Search Tree");
 
         int choice = readInt("Choose search method: ");
-        int id = readInt("Enter accession number: ");
+        int id = readInt("Enter Book ID: ");
 
         Book result = null;
 
@@ -168,23 +218,28 @@ public class CatalogMenu {
                 break;
 
             default:
-                System.out.println("Invalid search option.");
+                System.out.println("Invalid search choice.");
                 return;
         }
 
         if (result != null) {
-            System.out.println("\nBook found!");
+
+            System.out.println("\nBook Found!");
             result.displayInfo();
+
         } else {
+
             System.out.println("Book not found.");
         }
     }
 
-    // =====================================
-    // SORT MENU
-    // =====================================
+    // SORT BOOKS
+    private void sortBooks() {
 
-    private void sortMenu() {
+        if (catalog.getBookCount() == 0) {
+            System.out.println("Catalog is empty.");
+            return;
+        }
 
         System.out.println("\n===== SORT BOOKS =====");
         System.out.println("1. Bubble Sort");
@@ -193,63 +248,56 @@ public class CatalogMenu {
         System.out.println("4. Merge Sort");
         System.out.println("5. Quick Sort");
 
-        int choice = readInt("Choose sorting algorithm: ");
+        int choice = readInt("Choose sorting method: ");
 
-        ArrayList<Book> sortedBooks;
+        Book[] sorted;
 
         switch (choice) {
 
             case 1:
-                sortedBooks = catalog.bubbleSort();
+                sorted = catalog.bubbleSort();
                 break;
 
             case 2:
-                sortedBooks = catalog.selectionSort();
+                sorted = catalog.selectionSort();
                 break;
 
             case 3:
-                sortedBooks = catalog.insertionSort();
+                sorted = catalog.insertionSort();
                 break;
 
             case 4:
-                sortedBooks = catalog.mergeSort();
+                sorted = catalog.mergeSort();
                 break;
 
             case 5:
-                sortedBooks = catalog.quickSort();
+                sorted = catalog.quickSort();
                 break;
 
             default:
-                System.out.println("Invalid sorting option.");
+                System.out.println("Invalid sorting choice.");
                 return;
         }
 
-        System.out.println("\nBooks sorted by accession number:");
-        catalog.displaySortedBooks(sortedBooks);
+        System.out.println("\nBooks sorted by Book ID:");
+        displayBooks(sorted);
     }
 
-    // =====================================
-    // INPUT VALIDATION
-    // =====================================
-
-    private int readInt(String message) {
+    // VALIDATE INTEGER INPUT
+    private int readInt(String prompt) {
 
         while (true) {
 
-            System.out.print(message);
+            System.out.print(prompt);
+
             String input = sc.nextLine();
 
             try {
-                return Integer.parseInt(input);
+                return Integer.parseInt(input.trim());
+
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid whole number.");
+                System.out.println("Invalid input. Enter a whole number.");
             }
         }
-    }
-
-    public static void main(String[] args) {
-
-        CatalogMenu menu = new CatalogMenu();
-        menu.run();
     }
 }

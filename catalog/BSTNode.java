@@ -1,14 +1,16 @@
+
 package catalog;
 
-public class BSTNode {
+class BSTNode {
 
-    Book book;
+    Book data;
     BSTNode left;
     BSTNode right;
 
-    public BSTNode(Book book) {
-        this.book = book;
-        this.left = null;
-        this.right = null;
+    public BSTNode(Book data) {
+
+        this.data = data;
+        left = null;
+        right = null;
     }
 }

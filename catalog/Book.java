@@ -1,3 +1,4 @@
+
 package catalog;
 
 import java.util.ArrayList;
@@ -9,7 +10,9 @@ public class Book {
     private String author;
     private ArrayList<String> tags;
 
-    public Book(int bookId, String title, String author, ArrayList<String> tags) {
+    public Book(int bookId, String title, String author,
+                ArrayList<String> tags) {
+
         this.bookId = bookId;
         this.title = title;
         this.author = author;
@@ -33,15 +36,10 @@ public class Book {
     }
 
     public void displayInfo() {
-        System.out.println("Accession Number: " + bookId);
+
+        System.out.println("Book ID: " + bookId);
         System.out.println("Title: " + title);
         System.out.println("Author: " + author);
         System.out.println("Tags: " + String.join(", ", tags));
-        System.out.println("--------------------------------");
-    }
-
-    @Override
-    public String toString() {
-        return bookId + " - " + title + " by " + author;
     }
 }
