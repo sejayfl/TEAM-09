@@ -1,5 +1,7 @@
 package UI;
 import discovery.Discovery;
+import catalog.CatalogMenu;
+import catalog.Catalog;
 import java.util.*;
 
 public class MainMenu{
@@ -10,6 +12,9 @@ public class MainMenu{
    
    public void run(){
       Discovery rec = new Discovery();
+      Catalog catalog = new Catalog();
+      CatalogMenu catalogMenu = new CatalogMenu(catalog, scan);
+      
       int option = 0;
             
       while(true){
@@ -23,6 +28,7 @@ public class MainMenu{
          System.out.print("Choose an option: ");
          try{
             option = scan.nextInt();
+            scan.nextLine();
          }catch(InputMismatchException e){
             System.out.println("\nInvalid input!\n");
             scan.nextLine();
@@ -31,13 +37,14 @@ public class MainMenu{
          
          switch(option){
             case 1:
-               break;
+               catalogMenu.run();
+            break;
             case 2:
                break;
             case 3:
                break;
             case 4:
-               rec.run();
+               rec.run(catalog.getBooks());
                break;
             case 0:
                System.out.println("Goodbye!");

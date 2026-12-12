@@ -1,4 +1,5 @@
 package discovery;
+import catalog.Book;
 
 public class Recommendation{
    Book book;

@@ -1,3 +1,4 @@
+
 package catalog;
 
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ public class Book {
     }
 
     public void displayInfo() {
-        System.out.println("Accession Number: " + bookId);
+        System.out.println("Book ID: " + bookId);
         System.out.println("Title: " + title);
         System.out.println("Author: " + author);
         System.out.println("Tags: " + String.join(", ", tags));

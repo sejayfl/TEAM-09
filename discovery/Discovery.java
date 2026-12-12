@@ -1,26 +1,15 @@
 package discovery;
 import AllDataStructures.LinkedList;
+import catalog.Book;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Discovery{
-
-   ////////////////////////////////////// DELETE LATER   
-   public static void main(String[] args) {
-    new Discovery().run();
-   }
-   ////////////////////////////////////// DELETE LATER  
-   
-   static Scanner scan = new Scanner(System.in);
-   public void run(){
+   public static Scanner scan = new Scanner(System.in);
+   public void run(LinkedList<Book> books) {
       int option = 0;
-      LinkedList<Book> books = new LinkedList<>();
-      
-      books.add(new Book(101,"Noli me tangere","Jose Rizal",new String[]{"historical","tragedy"}));
-      books.add(new Book(102,"El filibusterismo","Jose Rizal",new String[]{"historical","tragedy"}));
-      books.add(new Book(103,"The Fifth Season","N.K. Jemisin",new String[]{"fantasy","dystopian"}));
-      books.add(new Book(104,"Atonement","Ian McEwan",new String[]{"historical","tragedy"}));
-      books.add(new Book(105,"The Warmth of Other Suns","Isabel Wilkerson",new String[]{"historical","nonfiction"}));
       
       while(true){
          System.out.println("\n\n>>>> DISCOVERY <<<<");
@@ -43,7 +32,7 @@ public class Discovery{
                userRecommendations();
                break;
             case 2:
-               selectBook(books);
+               selectBook(books, scan);
                break;
             case 0:
                System.out.println("\n");
@@ -58,7 +47,7 @@ public class Discovery{
       
    }
    
-   private void selectBook(LinkedList<Book> books){
+   private void selectBook(LinkedList<Book> books, Scanner scan){
       int index = -1;
       String selectedTitle = "";
       
@@ -69,7 +58,7 @@ public class Discovery{
       
       
       for (int i = 0;i <books.size();i++){
-         if (selectedTitle.equalsIgnoreCase(books.get(i).title)){
+         if (selectedTitle.equalsIgnoreCase(books.get(i).getTitle())){
            index = i;
            break;
          }
@@ -91,9 +80,9 @@ public class Discovery{
       
       for(int i = 0;i < books.size();i++){
          Book book = books.get(i);
-            if(book != null && book.bookId != selectedBook.bookId){
+            if(book != null && book.getBookId() != selectedBook.getBookId()){
                recs[index] = new Recommendation(book,scoreCandidate(selectedBook,book));
-               System.out.printf("\nBook: %-30s | Score: %d ",book.title,scoreCandidate(selectedBook,book));
+               System.out.printf("\nBook: %-30s | Score: %d ",book.getTitle(),scoreCandidate(selectedBook,book));
                index++;
          }   
          
@@ -103,7 +92,7 @@ public class Discovery{
       System.out.print("\nSimilar books: ");
       for(Recommendation order : recs){
          if(order != null && order.score != 0){
-         System.out.printf( "-> "+ order.book.title );
+         System.out.printf( "-> "+ order.book.getTitle() );
          recommended = true;
          }
       }
@@ -112,11 +101,11 @@ public class Discovery{
    
    public int scoreCandidate(Book selectedBook,Book book){
       int score = 0;
-      if(selectedBook.author.equalsIgnoreCase(book.author)){
+      if(selectedBook.getAuthor().equalsIgnoreCase(book.getAuthor())){
          score += 2;
       }
-      for(String tag : book.tags){
-         for(String selectedTag : selectedBook.tags){
+      for(String tag : book.getTags()){
+         for(String selectedTag : selectedBook.getTags()){
             if(tag.equalsIgnoreCase(selectedTag)){
                score++;
             }
