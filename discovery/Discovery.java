@@ -1,4 +1,5 @@
 package discovery;
+import AllDataStructures.LinkedList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -13,14 +14,13 @@ public class Discovery{
    static Scanner scan = new Scanner(System.in);
    public void run(){
       int option = 0;
-
+      LinkedList<Book> books = new LinkedList<>();
       
-      Book[] books = new Book[5];
-      books[0] = new Book(101,"Noli me tangere","Jose Rizal",new String[]{"historical","tragedy"});
-      books[1] = new Book(102,"El filibusterismo","Jose Rizal",new String[]{"historical","tragedy"});
-      books[2] = new Book(103,"The Fifth Season","N.K. Jemisin",new String[]{"fantasy","dystopian"});
-      books[3] = new Book(104,"Atonement","Ian McEwan",new String[]{"historical","tragedy"});
-      books[4] = new Book(105,"The Warmth of Other Suns","Isabel Wilkerson",new String[]{"historical","nonfiction"});
+      books.add(new Book(101,"Noli me tangere","Jose Rizal",new String[]{"historical","tragedy"}));
+      books.add(new Book(102,"El filibusterismo","Jose Rizal",new String[]{"historical","tragedy"}));
+      books.add(new Book(103,"The Fifth Season","N.K. Jemisin",new String[]{"fantasy","dystopian"}));
+      books.add(new Book(104,"Atonement","Ian McEwan",new String[]{"historical","tragedy"}));
+      books.add(new Book(105,"The Warmth of Other Suns","Isabel Wilkerson",new String[]{"historical","nonfiction"}));
       
       while(true){
          System.out.println("\n\n>>>> DISCOVERY <<<<");
@@ -58,7 +58,7 @@ public class Discovery{
       
    }
    
-   private void selectBook(Book[] books){
+   private void selectBook(LinkedList<Book> books){
       int index = -1;
       String selectedTitle = "";
       
@@ -68,34 +68,37 @@ public class Discovery{
       System.out.printf("\nSelected Title: %s\n",selectedTitle);
       
       
-      for (int i = 0;i <books.length;i++){
-         if (selectedTitle.equalsIgnoreCase(books[i].title)){
+      for (int i = 0;i <books.size();i++){
+         if (selectedTitle.equalsIgnoreCase(books.get(i).title)){
            index = i;
            break;
          }
       }
       
       if(index != -1){
-         similarSelectedBook(books[index], books);
+         similarSelectedBook(books.get(index), books);
       }else{
          System.out.println("\n\nDoes not exist in the Catalog!");
          return;
       }
    }
    
-   private void similarSelectedBook(Book selectedBook, Book[] books){
+   private void similarSelectedBook(Book selectedBook,LinkedList<Book> books){
       boolean recommended = false;
       int index = 0;
       
-      Recommendation[] recs = new Recommendation[books.length];
+      Recommendation[] recs = new Recommendation[books.size()];
       
-      for(Book book : books){
-         if(book != null && book.bookId != selectedBook.bookId){
-            recs[index] = new Recommendation(book,scoreCandidate(selectedBook,book));
-            System.out.printf("\nBook: %-30s | Score: %d ",book.title,scoreCandidate(selectedBook,book));
-            index++;
+      for(int i = 0;i < books.size();i++){
+         Book book = books.get(i);
+            if(book != null && book.bookId != selectedBook.bookId){
+               recs[index] = new Recommendation(book,scoreCandidate(selectedBook,book));
+               System.out.printf("\nBook: %-30s | Score: %d ",book.title,scoreCandidate(selectedBook,book));
+               index++;
          }   
+         
       }
+
       orderRecommendation(recs, index);
       System.out.print("\nSimilar books: ");
       for(Recommendation order : recs){
