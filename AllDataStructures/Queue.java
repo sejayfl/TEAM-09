@@ -9,7 +9,7 @@ public class Queue<T> {
 
    @SuppressWarnings("unchecked")
    public Queue() {
-      data = (T[]) new Object[30];
+      data = (T[]) new Object[50];
       front = 0;
       rear = -1;
    }
@@ -46,12 +46,26 @@ public class Queue<T> {
 
       return data[front];
    }
-
+   
+   public boolean isFull() {
+      return rear == data.length - 1;
+   }
+   
    public boolean isEmpty() {
       return front > rear;
    }
 
    public int size() {
       return rear - front + 1;
+   }
+   
+   //for undoLastReservation solution
+   public void removeRear() {
+      if (isEmpty()) {
+         return;
+      }
+
+      data[rear] = null;
+      rear--;
    }
 }
