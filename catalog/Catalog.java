@@ -49,6 +49,10 @@ public class Catalog {
         return result;
     }
 
+    public LinkedList<Book> getBooks() {
+    return books;
+    }
+
     public int getBookCount() {
         return books.size();
     }
