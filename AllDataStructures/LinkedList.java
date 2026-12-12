@@ -4,12 +4,12 @@ public class LinkedList<T> {
    Node<T> head;
    int size;
 
-   LinkedList() {
+   public LinkedList() {
       head = null;
       size = 0;
    }
 
-   LinkedList(T data) {
+   public LinkedList(T data) {
       head = new Node<>(data);
       size = 1;
    }
