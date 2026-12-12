@@ -1,35 +1,20 @@
 package AllDataStructures;
 
-class Node<T> {
-   T data;
-   Node<T> next;
-
-   Node() {
-      this.data = null;
-      this.next = null;
-    }
-
-   Node(T data) {
-      this.data = data;
-      this.next = null;
-   }
-}
-
-class LinkedList<T> {
+public class LinkedList<T> {
    Node<T> head;
    int size;
 
-   LinkedList() {
+   public LinkedList() {
       head = null;
       size = 0;
    }
 
-   LinkedList(T data) {
+   public LinkedList(T data) {
       head = new Node<>(data);
       size = 1;
    }
 
-   void add(T data) {
+   public void add(T data) {
       Node<T> newNode = new Node<>(data);
 
       if (head == null) {
@@ -47,7 +32,7 @@ class LinkedList<T> {
       size++;
    }
 
-   void addFirst(T data) {
+   public void addFirst(T data) {
       Node<T> newNode = new Node<>(data);
    
       newNode.next = head;
@@ -56,7 +41,7 @@ class LinkedList<T> {
       size++;
    }
 
-   void removeFirst() {
+   public void removeFirst() {
       if (head == null) {
          System.out.println("List is empty.");
          return;
@@ -66,7 +51,7 @@ class LinkedList<T> {
       size--;
    }
 
-   void removeLast() {
+   public void removeLast() {
       if (head == null) {
          System.out.println("List is empty.");
          return;
@@ -87,7 +72,7 @@ class LinkedList<T> {
       size--;
    }
 
-   T get(int index) {
+   public T get(int index) {
       if (index < 0 || index >= size) {
          throw new IndexOutOfBoundsException("Invalid index.");
       }
@@ -101,7 +86,7 @@ class LinkedList<T> {
       return current.data;
    }
 
-   boolean contains(T data) {
+   public boolean contains(T data) {
       Node<T> current = head;
 
       while (current != null) {
@@ -115,7 +100,7 @@ class LinkedList<T> {
       return false;
    }
 
-   void display() {
+   public void display() {
       if (head == null) {
          System.out.println("List is empty.");
          return;
@@ -129,15 +114,15 @@ class LinkedList<T> {
       }
    }
 
-   int size() {
+   public int size() {
       return size;
    }
 
-   boolean isEmpty() {
+   public boolean isEmpty() {
       return head == null;
    }
 
-   void clear() {
+   public void clear() {
       head = null;
       size = 0;
    }
