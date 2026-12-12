@@ -1,5 +1,19 @@
+package borrowing;
+import AllDataStructures.*;
+
 public class Borrowing{
-   public Borrowing(){
-   // pwede rani i delete kay place holder rani para makita ang folder sa Borrowing
+   
+   Stack<String> undo = new Stack<>();
+   Queue<String> reservationQueue = new Queue<>();
+   
+   public void addReservation(String readerId, String bookId) {
+   
+      String reservation = readerId + "-" + bookId;
+      
+      reservationQueue.enqueue(reservation);
+      undo.push(reservation);
+      
+      System.out.println ("Reservation request is received.");
    }
+
 }
