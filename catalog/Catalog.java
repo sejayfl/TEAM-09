@@ -1,424 +1,390 @@
 
 package catalog;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-
 public class Catalog {
 
-    private ArrayList<Book> books;
+    private BookLinkedList books;
     private BinarySearchTree bst;
 
     public Catalog() {
-        books = new ArrayList<>();
+
+        books = new BookLinkedList();
         bst = new BinarySearchTree();
     }
 
-    // =====================================
     // ADD BOOK
-    // =====================================
-
     public boolean addBook(Book book) {
 
+        if (book == null) {
+            return false;
+        }
+
+        // Prevent duplicate IDs
         if (bst.search(book.getBookId()) != null) {
-            System.out.println("A book with this accession number already exists.");
             return false;
         }
 
         books.add(book);
         bst.insert(book);
 
-        System.out.println("Book successfully added!");
         return true;
     }
 
-    // =====================================
-    // DISPLAY BOOKS
-    // =====================================
-
-    public void displayBooks() {
-
-        if (books.isEmpty()) {
-            System.out.println("No books available.");
-            return;
-        }
-
-        System.out.println("\n===== BOOK CATALOG =====");
-
-        for (Book book : books) {
-            book.displayInfo();
-        }
+    // GET ALL BOOKS
+    public Book[] getAllBooks() {
+        return books.toArray();
     }
 
-    // =====================================
-    // BST SEARCH
-    // =====================================
+    // GET BOOK COUNT
+    public int getBookCount() {
+        return books.size();
+    }
 
+    // SEARCH BY ID USING LINKED LIST
+    public Book sequentialSearch(int bookId) {
+        return books.sequentialSearch(bookId);
+    }
+
+    // SEARCH USING BST
     public Book searchBST(int bookId) {
         return bst.search(bookId);
     }
 
-    // =====================================
-    // SEQUENTIAL SEARCH
-    // =====================================
-
-    public Book sequentialSearch(int bookId) {
-
-        for (Book book : books) {
-
-            if (book.getBookId() == bookId) {
-                return book;
-            }
-        }
-
-        return null;
-    }
-
-    // =====================================
     // ITERATIVE BINARY SEARCH
-    // =====================================
-
     public Book iterativeBinarySearch(int bookId) {
 
-        ArrayList<Book> sortedBooks = getSortedBooks();
+        Book[] arr = mergeSort(books.toArray());
 
-        int low = 0;
-        int high = sortedBooks.size() - 1;
+        int left = 0;
+        int right = arr.length - 1;
 
-        while (low <= high) {
+        while (left <= right) {
 
-            int mid = low + (high - low) / 2;
-            int currentId = sortedBooks.get(mid).getBookId();
+            int middle = left + (right - left) / 2;
 
-            if (currentId == bookId) {
-                return sortedBooks.get(mid);
-            } else if (bookId < currentId) {
-                high = mid - 1;
+            if (arr[middle].getBookId() == bookId) {
+                return arr[middle];
+            }
+
+            if (arr[middle].getBookId() < bookId) {
+                left = middle + 1;
             } else {
-                low = mid + 1;
+                right = middle - 1;
             }
         }
 
         return null;
     }
 
-    // =====================================
     // RECURSIVE BINARY SEARCH
-    // =====================================
-
     public Book recursiveBinarySearch(int bookId) {
 
-        ArrayList<Book> sortedBooks = getSortedBooks();
+        Book[] arr = mergeSort(books.toArray());
 
-        return recursiveBinarySearchHelper(
-            sortedBooks, bookId, 0, sortedBooks.size() - 1
-        );
+        return recursiveBinarySearch(
+                arr, bookId, 0, arr.length - 1);
     }
 
-    private Book recursiveBinarySearchHelper(
-            ArrayList<Book> list, int bookId, int low, int high) {
+    private Book recursiveBinarySearch(
+            Book[] arr, int bookId, int left, int right) {
 
-        if (low > high) {
+        if (left > right) {
             return null;
         }
 
-        int mid = low + (high - low) / 2;
-        int currentId = list.get(mid).getBookId();
+        int middle = left + (right - left) / 2;
 
-        if (currentId == bookId) {
-            return list.get(mid);
-        } else if (bookId < currentId) {
-            return recursiveBinarySearchHelper(
-                list, bookId, low, mid - 1
-            );
-        } else {
-            return recursiveBinarySearchHelper(
-                list, bookId, mid + 1, high
-            );
+        if (arr[middle].getBookId() == bookId) {
+            return arr[middle];
         }
+
+        if (bookId < arr[middle].getBookId()) {
+
+            return recursiveBinarySearch(
+                    arr, bookId, left, middle - 1);
+        }
+
+        return recursiveBinarySearch(
+                arr, bookId, middle + 1, right);
     }
 
-    // =====================================
-    // GET SORTED COPY
-    // =====================================
-
-    private ArrayList<Book> getSortedBooks() {
-
-        ArrayList<Book> sorted = new ArrayList<>(books);
-
-        sorted.sort(Comparator.comparingInt(Book::getBookId));
-
-        return sorted;
-    }
-
-    // =====================================
     // BUBBLE SORT
-    // =====================================
+    public Book[] bubbleSort() {
 
-    public ArrayList<Book> bubbleSort() {
+        Book[] arr = books.toArray();
 
-        ArrayList<Book> list = new ArrayList<>(books);
+        for (int i = 0; i < arr.length - 1; i++) {
 
-        for (int i = 0; i < list.size() - 1; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
 
-            for (int j = 0; j < list.size() - i - 1; j++) {
-
-                if (list.get(j).getBookId()
-                        > list.get(j + 1).getBookId()) {
-
-                    Book temp = list.get(j);
-                    list.set(j, list.get(j + 1));
-                    list.set(j + 1, temp);
+                if (arr[j].getBookId() > arr[j + 1].getBookId()) {
+                    swap(arr, j, j + 1);
                 }
             }
         }
 
-        return list;
+        return arr;
     }
 
-    // =====================================
     // SELECTION SORT
-    // =====================================
+    public Book[] selectionSort() {
 
-    public ArrayList<Book> selectionSort() {
+        Book[] arr = books.toArray();
 
-        ArrayList<Book> list = new ArrayList<>(books);
-
-        for (int i = 0; i < list.size() - 1; i++) {
+        for (int i = 0; i < arr.length - 1; i++) {
 
             int minIndex = i;
 
-            for (int j = i + 1; j < list.size(); j++) {
+            for (int j = i + 1; j < arr.length; j++) {
 
-                if (list.get(j).getBookId()
-                        < list.get(minIndex).getBookId()) {
+                if (arr[j].getBookId()
+                        < arr[minIndex].getBookId()) {
 
                     minIndex = j;
                 }
             }
 
-            Book temp = list.get(i);
-            list.set(i, list.get(minIndex));
-            list.set(minIndex, temp);
+            swap(arr, i, minIndex);
         }
 
-        return list;
+        return arr;
     }
 
-    // =====================================
     // INSERTION SORT
-    // =====================================
+    public Book[] insertionSort() {
 
-    public ArrayList<Book> insertionSort() {
+        Book[] arr = books.toArray();
 
-        ArrayList<Book> list = new ArrayList<>(books);
+        for (int i = 1; i < arr.length; i++) {
 
-        for (int i = 1; i < list.size(); i++) {
-
-            Book key = list.get(i);
+            Book key = arr[i];
             int j = i - 1;
 
             while (j >= 0 &&
-                    list.get(j).getBookId() > key.getBookId()) {
+                    arr[j].getBookId() > key.getBookId()) {
 
-                list.set(j + 1, list.get(j));
+                arr[j + 1] = arr[j];
                 j--;
             }
 
-            list.set(j + 1, key);
+            arr[j + 1] = key;
         }
 
-        return list;
+        return arr;
     }
 
-    // =====================================
     // MERGE SORT
-    // =====================================
+    public Book[] mergeSort() {
 
-    public ArrayList<Book> mergeSort() {
-
-        ArrayList<Book> list = new ArrayList<>(books);
-
-        mergeSortHelper(list, 0, list.size() - 1);
-
-        return list;
+        return mergeSort(books.toArray());
     }
 
-    private void mergeSortHelper(
-            ArrayList<Book> list, int left, int right) {
+    private Book[] mergeSort(Book[] arr) {
 
-        if (left < right) {
-
-            int mid = left + (right - left) / 2;
-
-            mergeSortHelper(list, left, mid);
-            mergeSortHelper(list, mid + 1, right);
-
-            merge(list, left, mid, right);
+        if (arr.length <= 1) {
+            return arr;
         }
+
+        int middle = arr.length / 2;
+
+        Book[] left = new Book[middle];
+        Book[] right = new Book[arr.length - middle];
+
+        for (int i = 0; i < middle; i++) {
+            left[i] = arr[i];
+        }
+
+        for (int i = middle; i < arr.length; i++) {
+            right[i - middle] = arr[i];
+        }
+
+        left = mergeSort(left);
+        right = mergeSort(right);
+
+        return merge(left, right);
     }
 
-    private void merge(
-            ArrayList<Book> list, int left, int mid, int right) {
+    private Book[] merge(Book[] left, Book[] right) {
 
-        ArrayList<Book> temp = new ArrayList<>();
+        Book[] result = new Book[left.length + right.length];
 
-        int i = left;
-        int j = mid + 1;
+        int i = 0;
+        int j = 0;
+        int k = 0;
 
-        while (i <= mid && j <= right) {
+        while (i < left.length && j < right.length) {
 
-            if (list.get(i).getBookId()
-                    <= list.get(j).getBookId()) {
-
-                temp.add(list.get(i));
-                i++;
+            if (left[i].getBookId() <= right[j].getBookId()) {
+                result[k++] = left[i++];
             } else {
-
-                temp.add(list.get(j));
-                j++;
+                result[k++] = right[j++];
             }
         }
 
-        while (i <= mid) {
-            temp.add(list.get(i));
-            i++;
+        while (i < left.length) {
+            result[k++] = left[i++];
         }
 
-        while (j <= right) {
-            temp.add(list.get(j));
-            j++;
+        while (j < right.length) {
+            result[k++] = right[j++];
         }
 
-        for (int k = 0; k < temp.size(); k++) {
-            list.set(left + k, temp.get(k));
-        }
+        return result;
     }
 
-    // =====================================
     // QUICK SORT
-    // =====================================
+    public Book[] quickSort() {
 
-    public ArrayList<Book> quickSort() {
+        Book[] arr = books.toArray();
 
-        ArrayList<Book> list = new ArrayList<>(books);
+        quickSort(arr, 0, arr.length - 1);
 
-        quickSortHelper(list, 0, list.size() - 1);
-
-        return list;
+        return arr;
     }
 
-    private void quickSortHelper(
-            ArrayList<Book> list, int low, int high) {
+    private void quickSort(Book[] arr, int low, int high) {
 
         if (low < high) {
 
-            int pivotIndex = partition(list, low, high);
+            int pivotIndex = partition(arr, low, high);
 
-            quickSortHelper(list, low, pivotIndex - 1);
-            quickSortHelper(list, pivotIndex + 1, high);
+            quickSort(arr, low, pivotIndex - 1);
+            quickSort(arr, pivotIndex + 1, high);
         }
     }
 
-    private int partition(
-            ArrayList<Book> list, int low, int high) {
+    private int partition(Book[] arr, int low, int high) {
 
-        int pivot = list.get(high).getBookId();
+        int pivot = arr[high].getBookId();
+
         int i = low - 1;
 
         for (int j = low; j < high; j++) {
 
-            if (list.get(j).getBookId() <= pivot) {
+            if (arr[j].getBookId() <= pivot) {
 
                 i++;
-
-                Book temp = list.get(i);
-                list.set(i, list.get(j));
-                list.set(j, temp);
+                swap(arr, i, j);
             }
         }
 
-        Book temp = list.get(i + 1);
-        list.set(i + 1, list.get(high));
-        list.set(high, temp);
+        swap(arr, i + 1, high);
 
         return i + 1;
     }
 
-    // =====================================
-    // DISPLAY SORTED BOOKS
-    // =====================================
+    // SWAP
+    private void swap(Book[] arr, int i, int j) {
 
-    public void displaySortedBooks(ArrayList<Book> sortedBooks) {
-
-        if (sortedBooks.isEmpty()) {
-            System.out.println("No books available.");
-            return;
-        }
-
-        for (Book book : sortedBooks) {
-            book.displayInfo();
-        }
+        Book temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
     }
 
-    // =====================================
-    // COMPARE SORTING ALGORITHMS
-    // =====================================
+    // DISPLAY BOOKS THROUGH BST
+    public Book[] inOrderBooks() {
+        return bst.inOrderBooks();
+    }
 
+    // COMPARE SORTING ALGORITHMS
     public void compareSorts() {
 
-        if (books.isEmpty()) {
-            System.out.println("No books available for comparison.");
+        Book[] original = books.toArray();
+
+        if (original.length == 0) {
+            System.out.println("Catalog is empty.");
             return;
         }
 
-        System.out.println("\n===== SORTING PERFORMANCE =====");
+        System.out.println("\n===== SORTING COMPARISON =====");
 
+        Book[] copy;
         long start;
         long end;
 
-        // Bubble Sort
-        ArrayList<Book> bubbleList = new ArrayList<>(books);
+        copy = original.clone();
         start = System.nanoTime();
-        bubbleList = bubbleSort();
+        bubbleSortArray(copy);
         end = System.nanoTime();
         System.out.println("Bubble Sort: " + (end - start) + " ns");
 
-        // Selection Sort
-        ArrayList<Book> selectionList = new ArrayList<>(books);
+        copy = original.clone();
         start = System.nanoTime();
-        selectionList = selectionSort();
+        selectionSortArray(copy);
         end = System.nanoTime();
         System.out.println("Selection Sort: " + (end - start) + " ns");
 
-        // Insertion Sort
-        ArrayList<Book> insertionList = new ArrayList<>(books);
+        copy = original.clone();
         start = System.nanoTime();
-        insertionList = insertionSort();
+        insertionSortArray(copy);
         end = System.nanoTime();
         System.out.println("Insertion Sort: " + (end - start) + " ns");
 
-        // Merge Sort
-        ArrayList<Book> mergeList = new ArrayList<>(books);
+        copy = original.clone();
         start = System.nanoTime();
-        mergeList = mergeSort();
+        mergeSortArray(copy);
         end = System.nanoTime();
         System.out.println("Merge Sort: " + (end - start) + " ns");
 
-        // Quick Sort
-        ArrayList<Book> quickList = new ArrayList<>(books);
+        copy = original.clone();
         start = System.nanoTime();
-        quickList = quickSort();
+        quickSort(copy, 0, copy.length - 1);
         end = System.nanoTime();
         System.out.println("Quick Sort: " + (end - start) + " ns");
     }
 
-    // =====================================
-    // GET NUMBER OF BOOKS
-    // =====================================
+    private void bubbleSortArray(Book[] arr) {
 
-    public int getBookCount() {
-        return books.size();
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            for (int j = 0; j < arr.length - i - 1; j++) {
+
+                if (arr[j].getBookId() > arr[j + 1].getBookId()) {
+                    swap(arr, j, j + 1);
+                }
+            }
+        }
+    }
+
+    private void selectionSortArray(Book[] arr) {
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            int min = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[j].getBookId() < arr[min].getBookId()) {
+                    min = j;
+                }
+            }
+
+            swap(arr, i, min);
+        }
+    }
+
+    private void insertionSortArray(Book[] arr) {
+
+        for (int i = 1; i < arr.length; i++) {
+
+            Book key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && arr[j].getBookId() > key.getBookId()) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+
+            arr[j + 1] = key;
+        }
+    }
+
+    private void mergeSortArray(Book[] arr) {
+
+        Book[] sorted = mergeSort(arr.clone());
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = sorted[i];
+        }
     }
 }
-

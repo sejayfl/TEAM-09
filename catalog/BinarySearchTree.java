@@ -9,65 +9,98 @@ public class BinarySearchTree {
         root = null;
     }
 
-    // Insert a book into the BST
+    // Insert book
     public boolean insert(Book book) {
-        if (search(book.getBookId()) != null) {
-            return false; // Duplicate accession number
+
+        if (root == null) {
+            root = new BSTNode(book);
+            return true;
         }
 
-        root = insertRecursive(root, book);
-        return true;
+        return insertRecursive(root, book);
     }
 
-    private BSTNode insertRecursive(BSTNode current, Book book) {
+    private boolean insertRecursive(BSTNode current, Book book) {
+
+        if (book.getBookId() < current.data.getBookId()) {
+
+            if (current.left == null) {
+                current.left = new BSTNode(book);
+                return true;
+            }
+
+            return insertRecursive(current.left, book);
+
+        } else if (book.getBookId() > current.data.getBookId()) {
+
+            if (current.right == null) {
+                current.right = new BSTNode(book);
+                return true;
+            }
+
+            return insertRecursive(current.right, book);
+        }
+
+        return false;
+    }
+
+    // Search book
+    public Book search(int bookId) {
+
+        return searchRecursive(root, bookId);
+    }
+
+    private Book searchRecursive(BSTNode current, int bookId) {
 
         if (current == null) {
-            return new BSTNode(book);
+            return null;
         }
 
-        if (book.getBookId() < current.book.getBookId()) {
-            current.left = insertRecursive(current.left, book);
-        } else if (book.getBookId() > current.book.getBookId()) {
-            current.right = insertRecursive(current.right, book);
+        if (bookId == current.data.getBookId()) {
+            return current.data;
         }
 
-        return current;
+        if (bookId < current.data.getBookId()) {
+            return searchRecursive(current.left, bookId);
+        }
+
+        return searchRecursive(current.right, bookId);
     }
 
-    // Search for a book by accession number
-    public Book search(int bookId) {
-        BSTNode current = root;
+    // Count BST nodes
+    private int countNodes(BSTNode current) {
 
-        while (current != null) {
-
-            if (bookId == current.book.getBookId()) {
-                return current.book;
-            } else if (bookId < current.book.getBookId()) {
-                current = current.left;
-            } else {
-                current = current.right;
-            }
+        if (current == null) {
+            return 0;
         }
 
-        return null;
+        return 1 + countNodes(current.left)
+                 + countNodes(current.right);
     }
 
-    // Display books in ascending accession-number order
-    public void displayInOrder() {
-        if (root == null) {
-            System.out.println("The catalog is empty.");
-            return;
-        }
+    // Return books in ascending ID order
+    public Book[] inOrderBooks() {
 
-        inOrderRecursive(root);
+        Book[] result = new Book[countNodes(root)];
+
+        int[] index = {0};
+
+        inOrderRecursive(root, result, index);
+
+        return result;
     }
 
-    private void inOrderRecursive(BSTNode current) {
+    private void inOrderRecursive(
+            BSTNode current, Book[] result, int[] index) {
 
         if (current != null) {
-            inOrderRecursive(current.left);
-            current.book.displayInfo();
-            inOrderRecursive(current.right);
+
+            inOrderRecursive(current.left, result, index);
+
+            result[index[0]] = current.data;
+            index[0]++;
+
+            inOrderRecursive(current.right, result, index);
         }
     }
 }
