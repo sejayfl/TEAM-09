@@ -44,7 +44,7 @@ public class MainMenu{
             case 3:
                break;
             case 4:
-               rec.run();
+               rec.run(catalog.getBooks());
                break;
             case 0:
                System.out.println("Goodbye!");

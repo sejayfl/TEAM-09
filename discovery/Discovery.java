@@ -7,23 +7,9 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Discovery{
-
-   ////////////////////////////////////// DELETE LATER   
-   public static void main(String[] args) {
-    new Discovery().run();
-   }
-   ////////////////////////////////////// DELETE LATER  
-   
-   static Scanner scan = new Scanner(System.in);
-   public void run(){
+   public static Scanner scan = new Scanner(System.in);
+   public void run(LinkedList<Book> books) {
       int option = 0;
-      LinkedList<Book> books = new LinkedList<>();
-      
-      books.add(new Book(101,"Noli me tangere","Jose Rizal",new ArrayList<>(List.of("historical","tragedy"))));
-      books.add(new Book(102,"El filibusterismo","Jose Rizal",new ArrayList<>(List.of("historical","tragedy"))));
-      books.add(new Book(103,"The Fifth Season","N.K. Jemisin",new ArrayList<>(List.of("fantasy","dystopian"))));
-      books.add(new Book(104,"Atonement","Ian McEwan",new ArrayList<>(List.of("historical","tragedy"))));
-      books.add(new Book(105,"The Warmth of Other Suns","Isabel Wilkerson",new ArrayList<>(List.of("historical","nonfiction"))));
       
       while(true){
          System.out.println("\n\n>>>> DISCOVERY <<<<");
@@ -46,7 +32,7 @@ public class Discovery{
                userRecommendations();
                break;
             case 2:
-               selectBook(books);
+               selectBook(books, scan);
                break;
             case 0:
                System.out.println("\n");
@@ -61,7 +47,7 @@ public class Discovery{
       
    }
    
-   private void selectBook(LinkedList<Book> books){
+   private void selectBook(LinkedList<Book> books, Scanner scan){
       int index = -1;
       String selectedTitle = "";
       
