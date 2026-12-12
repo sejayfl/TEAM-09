@@ -1,6 +1,6 @@
 package AllDataStructures;
 
-class Stack<T> {
+public class Stack<T> {
    private T[] data;
    private int top;
    
