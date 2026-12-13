@@ -55,4 +55,19 @@ public class Stack<T> {
    public int size() {
       return top + 1;
    }
+   
+   //for returnBorrowedBook solution
+   public void removeBottom() {
+      if (isEmpty()) {
+         return;
+      }
+
+      for (int i = 0; i < top; i++) {
+         data[i] = data[i + 1];
+      }
+
+      data[top] = null;
+      top--;
+   }
+
 }

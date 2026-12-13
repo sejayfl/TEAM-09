@@ -5,7 +5,7 @@ public class Borrowing{
    Stack<String> undo = new Stack<>();
    Queue<String> reservationQueue = new Queue<>();
    
-   public void addReservation(String readerId, String bookId) {
+   public void addReservation(int readerId, int bookId) {
       String reservation = readerId + "-" + bookId;
       
       if (undo.isFull() || reservationQueue.isFull()) {
