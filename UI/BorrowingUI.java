@@ -1,13 +1,13 @@
 package UI;
-import borrowing.BorrowingManager;
+import borrowing.Borrowing;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class BorrowingUI{
-   private BorrowingManager borrowing;
+   private Borrowing borrowing;
    private Scanner scan;
 
-   public BorrowingUI(BorrowingManager borrowing, Scanner scan){
+   public BorrowingUI(Borrowing borrowing, Scanner scan){
       this.borrowing = borrowing;
       this.scan = scan;
    }
