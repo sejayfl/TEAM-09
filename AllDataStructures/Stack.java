@@ -6,21 +6,15 @@ public class Stack<T> {
    
    @SuppressWarnings("unchecked")
    public Stack() {
-      data = (T[]) new Object[5];
+      data = (T[]) new Object[50];
       top = -1;
    }
    
    public void push(T item) {
    
-      if (top == data.length - 1) {
-         @SuppressWarnings("unchecked")
-         T[] newData = (T[]) new Object[data.length * 2];
-         
-         for (int i = 0 ; i < data.length ; i++) {
-            newData[i] = data[i];
-         }
-         
-         data = newData;
+      if (isFull()) {
+         System.out.println("Stack is full.");
+         return;
       }
 
       top++;
@@ -61,4 +55,19 @@ public class Stack<T> {
    public int size() {
       return top + 1;
    }
+   
+   //for returnBorrowedBook solution
+   public void removeBottom() {
+      if (isEmpty()) {
+         return;
+      }
+
+      for (int i = 0; i < top; i++) {
+         data[i] = data[i + 1];
+      }
+
+      data[top] = null;
+      top--;
+   }
+
 }
