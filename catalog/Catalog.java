@@ -75,9 +75,9 @@ public class Catalog {
 
     // BINARY SEARCH TREE SEARCH
 
-    public Book searchBST(int bookId) {
-        return bst.search(bookId);
-    }
+    public Book findByAccession(int accessionNumber) {
+    return bst.search(accessionNumber);
+}
 
     public Book[] inOrderBooks() {
         return bst.inOrderBooks();
