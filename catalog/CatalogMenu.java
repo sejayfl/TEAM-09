@@ -2,7 +2,6 @@
 package catalog;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class CatalogMenu {
@@ -123,7 +122,7 @@ public class CatalogMenu {
 
         Book book = new Book(id, title, author, tags);
 
-        if (catalog.addBook(book)) {
+        if (catalog.addResource(book)) {
             System.out.println("Book successfully added!");
         } else {
             System.out.println("Book ID already exists or book is invalid.");
@@ -169,7 +168,7 @@ public class CatalogMenu {
         System.out.print("Enter Book ID to search: ");
         int id = readInt();
 
-        Book result = catalog.searchBST(id);
+        Book result = catalog.findByAccession(id);
 
         displaySearchResult(result);
     }
@@ -181,7 +180,7 @@ public class CatalogMenu {
         System.out.print("Enter Book ID to search: ");
         int id = readInt();
 
-        Book result = catalog.iterativeBinarySearch(id);
+        Book result = catalog.binarySearchIterative(id);
 
         displaySearchResult(result);
     }
@@ -193,13 +192,12 @@ public class CatalogMenu {
         System.out.print("Enter Book ID to search: ");
         int id = readInt();
 
-        Book result = catalog.recursiveBinarySearch(id);
+        Book result = catalog.binarySearchRecursive(id);
 
         displaySearchResult(result);
     }
 
     // DISPLAY SEARCH RESULT
-
 
     private void displaySearchResult(Book book) {
 
