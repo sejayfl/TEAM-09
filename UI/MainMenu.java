@@ -20,10 +20,10 @@ public class MainMenu{
       while(true){
          System.out.println("WELCOME TO LIBRARY AND DIGITAL ARCHIVE MANAGEMENT SYSTEM");
          System.out.println("1 -> Catalog  "+
-                          "\n2 -> Reservations"+
-                          "\n3 -> Borrowing & returns"+  
-                          "\n4 -> Discovery & Recommendations"+
-                          "\n0 -> Exit");
+                            "\n2 -> Reservations"+
+                            "\n3 -> Borrowing & returns"+  
+                            "\n4 -> Discovery & Recommendations"+
+                            "\n0 -> Exit");
       
          System.out.print("Choose an option: ");
          try{
