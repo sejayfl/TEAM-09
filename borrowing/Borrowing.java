@@ -1,11 +1,31 @@
 package borrowing;
 
-public class Borrowing{
-   Stack<String> undo = new Stack<>();
-   Queue<String> reservationQueue = new Queue<>();
-   
-   public void addReservation(int readerId, int bookId) {
-      String reservation = readerId + "-" + bookId;
+import AllDataStructures.LinkedList;
+import AllDataStructures.Queue;
+import AllDataStructures.Stack;
+import catalog.Book;
+import catalog.Catalog;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.PriorityQueue;
+
+public class Borrowing {
+   public enum Status { PENDING, SERVED, CANCELLED }
+
+   public static class Request {
+      private final int readerId;
+      private final int accession;
+      private final int priorityLevel;
+      private long sequence;
+      private Status status = Status.PENDING;
+
+      public Request(int readerId, int accession, int priorityLevel) {
+         this.readerId = readerId;
+         this.accession = accession;
+         this.priorityLevel = priorityLevel;
       }
 
       public int getReaderId() { 
