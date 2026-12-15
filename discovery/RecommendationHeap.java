@@ -2,7 +2,6 @@ package discovery;
 
 import java.util.NoSuchElementException;
 
-/** One entry per candidate. Equal scores prefer the lower book ID. */
 public class RecommendationHeap{
    private final Recommendation[] heap;
    private int size;
@@ -37,7 +36,6 @@ public class RecommendationHeap{
       int child = size;
       heap[size++] = entry;
 
-      // Move the new entry up until its parent has higher or equal priority.
       while(child > 0){
          int parent = (child - 1) / 2;
          if(!higher(heap[child], heap[parent])) break;
@@ -57,7 +55,6 @@ public class RecommendationHeap{
       heap[0] = heap[size];
       heap[size] = null;
 
-      // Restore the heap by following the higher-priority child.
       int parent = 0;
       while(parent < size / 2){
          int child = 2 * parent + 1;
