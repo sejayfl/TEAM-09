@@ -14,7 +14,7 @@ public class ReservationsUI{
 
    public void run(){
       while(true){
-         System.out.println("\n===== RESERVATIONS =====");
+         System.out.println("\nRESERVATIONS");
          System.out.println("1 -> Add reservation"+
                             "\n2 -> Add priority request"+
                             "\n3 -> Undo last reservation"+
