@@ -1,6 +1,6 @@
 package UI;
 import discovery.Discovery;
-import catalog.CatalogMenu;
+import UI.CatalogMenu;
 import catalog.Catalog;
 import java.util.*;
 

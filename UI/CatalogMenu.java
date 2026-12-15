@@ -1,5 +1,7 @@
+package UI;
 
-package catalog;
+import catalog.Book;
+import catalog.Catalog;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -305,3 +307,4 @@ public class CatalogMenu {
         menu.run();
     }
 }
+
