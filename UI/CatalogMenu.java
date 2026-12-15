@@ -1,8 +1,9 @@
+package UI;
 
-package catalog;
+import catalog.Book;
+import catalog.Catalog;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class CatalogMenu {
@@ -15,25 +16,23 @@ public class CatalogMenu {
         this.sc = sc;
     }
 
-    // MAIN MENU
-
     public void run() {
 
         int choice;
 
         do {
 
-            System.out.println("\n========== CATALOG MENU ==========");
-            System.out.println("1. Add Book");
-            System.out.println("2. Display All Books");
-            System.out.println("3. Sequential Search");
-            System.out.println("4. BST Search");
-            System.out.println("5. Iterative Binary Search");
-            System.out.println("6. Recursive Binary Search");
-            System.out.println("7. Sort Books");
-            System.out.println("8. Compare Sorting Algorithms");
-            System.out.println("9. Display Books Using BST");
-            System.out.println("0. Back to Main Menu");
+            System.out.println("\n>>>> CATALOG MENU <<<<");
+            System.out.println("1 -> Add Book");
+            System.out.println("2 -> Display All Books");
+            System.out.println("3 -> Sequential Search");
+            System.out.println("4 -> BST Search");
+            System.out.println("5 -> Iterative Binary Search");
+            System.out.println("6 -> Recursive Binary Search");
+            System.out.println("7 -> Sort Books");
+            System.out.println("8 -> Compare Sorting Algorithms");
+            System.out.println("9 -> Display Books Using BST");
+            System.out.println("0 -> Back to Main Menu");
             System.out.print("Enter choice: ");
 
             choice = readInt();
@@ -77,7 +76,7 @@ public class CatalogMenu {
                     break;
 
                 case 0:
-                    System.out.println("Returning to Main Menu...");
+                    System.out.println("Returning to Main Menu...\n\n");
                     break;
 
                 default:
@@ -93,7 +92,7 @@ public class CatalogMenu {
 
     private void addBook() {
 
-        System.out.println("\n===== ADD BOOK =====");
+        System.out.println("\n>>>> ADD BOOK <<<<");
 
         System.out.print("Enter Book ID: ");
         int id = readInt();
@@ -123,7 +122,7 @@ public class CatalogMenu {
 
         Book book = new Book(id, title, author, tags);
 
-        if (catalog.addBook(book)) {
+        if (catalog.addResource(book)) {
             System.out.println("Book successfully added!");
         } else {
             System.out.println("Book ID already exists or book is invalid.");
@@ -134,7 +133,7 @@ public class CatalogMenu {
 
     private void displayBooks() {
 
-        System.out.println("\n===== BOOK COLLECTION =====");
+        System.out.println("\n>>>> BOOK COLLECTION <<<<");
 
         Book[] books = catalog.getAllBooks();
 
@@ -169,7 +168,7 @@ public class CatalogMenu {
         System.out.print("Enter Book ID to search: ");
         int id = readInt();
 
-        Book result = catalog.searchBST(id);
+        Book result = catalog.findByAccession(id);
 
         displaySearchResult(result);
     }
@@ -181,7 +180,7 @@ public class CatalogMenu {
         System.out.print("Enter Book ID to search: ");
         int id = readInt();
 
-        Book result = catalog.iterativeBinarySearch(id);
+        Book result = catalog.binarySearchIterative(id);
 
         displaySearchResult(result);
     }
@@ -193,13 +192,12 @@ public class CatalogMenu {
         System.out.print("Enter Book ID to search: ");
         int id = readInt();
 
-        Book result = catalog.recursiveBinarySearch(id);
+        Book result = catalog.binarySearchRecursive(id);
 
         displaySearchResult(result);
     }
 
     // DISPLAY SEARCH RESULT
-
 
     private void displaySearchResult(Book book) {
 
@@ -215,12 +213,12 @@ public class CatalogMenu {
 
     private void sortBooks() {
 
-        System.out.println("\n===== SORT BOOKS =====");
-        System.out.println("1. Bubble Sort");
-        System.out.println("2. Selection Sort");
-        System.out.println("3. Insertion Sort");
-        System.out.println("4. Merge Sort");
-        System.out.println("5. Quick Sort");
+        System.out.println("\n>>>> SORT BOOKS <<<<");
+        System.out.println("1 -> Bubble Sort");
+        System.out.println("2 -> Selection Sort");
+        System.out.println("3 -> Insertion Sort");
+        System.out.println("4 -> Merge Sort");
+        System.out.println("5 -> Quick Sort");
         System.out.print("Choose sorting algorithm: ");
 
         int choice = readInt();
@@ -254,7 +252,7 @@ public class CatalogMenu {
                 return;
         }
 
-        System.out.println("\n===== SORTED BOOKS =====");
+        System.out.println("\n>>>> SORTED BOOKS <<<<");
 
         for (Book book : sortedBooks) {
             book.displayInfo();
@@ -265,7 +263,7 @@ public class CatalogMenu {
 
     private void displayBSTBooks() {
 
-        System.out.println("\n===== BST IN-ORDER DISPLAY =====");
+        System.out.println("\n>>>> BST IN-ORDER DISPLAY <<<<");
 
         Book[] books = catalog.inOrderBooks();
 
@@ -307,3 +305,4 @@ public class CatalogMenu {
         menu.run();
     }
 }
+

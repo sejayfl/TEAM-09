@@ -14,7 +14,7 @@ public class BorrowingUI{
 
    public void run(){
       while(true){
-         System.out.println("\nBORROWING AND RETURNS");
+         System.out.println("\n>>>> BORROWING AND RETURNS <<<<");
          System.out.println("1 -> Borrow a resource"+
                             "\n2 -> Return a resource"+
                             "\n3 -> Show reader history"+

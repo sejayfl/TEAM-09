@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.PriorityQueue;
 
 public class Borrowing {
@@ -230,6 +231,19 @@ public class Borrowing {
 
    public boolean isOnLoan(int id) {
       return activeLoans.containsKey(id);
+   }
+
+   public Map<Integer, ArrayList<Integer>> getHistoryByReader(){
+      Map<Integer, ArrayList<Integer>> result = new LinkedHashMap<>();
+
+      for(int i = 0; i < history.size(); i++){
+         LoanRecord loan = history.get(i);
+         if(!result.containsKey(loan.readerId)){
+            result.put(loan.readerId, new ArrayList<>());
+         }
+         result.get(loan.readerId).add(loan.accession);
+      }
+      return result;
    }
 
    public ArrayList<Integer> getBorrowedAccessions(int readerId) {

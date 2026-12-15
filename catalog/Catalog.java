@@ -13,21 +13,21 @@ public class Catalog {
         bst = new BinarySearchTree();
     }
 
-    // ADD BOOK
+    // ADD RESOURCE
 
-    public boolean addBook(Book book) {
+    public boolean addResource(Book resource) {
 
-        if (book == null) {
+        if (resource == null) {
             return false;
         }
 
         // Check for duplicate book ID
-        if (bst.search(book.getBookId()) != null) {
+        if (bst.search(resource.getBookId()) != null) {
             return false;
         }
 
-        books.add(book);
-        bst.insert(book);
+        books.add(resource);
+        bst.insert(resource);
 
         return true;
     }
@@ -46,7 +46,7 @@ public class Catalog {
     }
 
     public LinkedList<Book> getBooks() {
-    return books;
+        return books;
     }
 
     public int getBookCount() {
@@ -76,8 +76,8 @@ public class Catalog {
     // BINARY SEARCH TREE SEARCH
 
     public Book findByAccession(int accessionNumber) {
-    return bst.search(accessionNumber);
-}
+        return bst.search(accessionNumber);
+    }
 
     public Book[] inOrderBooks() {
         return bst.inOrderBooks();
@@ -85,7 +85,7 @@ public class Catalog {
 
     // ITERATIVE BINARY SEARCH
 
-    public Book iterativeBinarySearch(int bookId) {
+    public Book binarySearchIterative(int bookId) {
 
         Book[] sortedBooks = mergeSort(getAllBooks());
 
@@ -114,16 +114,16 @@ public class Catalog {
 
     // RECURSIVE BINARY SEARCH
 
-    public Book recursiveBinarySearch(int bookId) {
+    public Book binarySearchRecursive(int bookId) {
 
         Book[] sortedBooks = mergeSort(getAllBooks());
 
-        return recursiveBinarySearch(
+        return binarySearchRecursive(
             sortedBooks, bookId, 0, sortedBooks.length - 1
         );
     }
 
-    private Book recursiveBinarySearch(
+    private Book binarySearchRecursive(
         Book[] books, int bookId, int left, int right) {
 
         if (left > right) {
@@ -139,12 +139,12 @@ public class Catalog {
         }
 
         if (bookId < currentId) {
-            return recursiveBinarySearch(
+            return binarySearchRecursive(
                 books, bookId, left, middle - 1
             );
         }
 
-        return recursiveBinarySearch(
+        return binarySearchRecursive(
             books, bookId, middle + 1, right
         );
     }
