@@ -54,7 +54,7 @@ public class ReservationsUI{
             scan.nextLine();
             return value;
          }catch(InputMismatchException e){
-            System.out.println("\nInvalid input!\n");
+            System.out.println("\nInvalid input!\n\n");
             scan.nextLine();
          }
       }
