@@ -17,7 +17,7 @@ public class CatalogMenu {
     }
 
     public void run() {
-git status
+
         int choice;
 
         do {
