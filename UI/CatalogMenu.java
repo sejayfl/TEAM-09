@@ -19,7 +19,7 @@ public class CatalogMenu {
     // MAIN MENU
 
     public void run() {
-
+git status
         int choice;
 
         do {
