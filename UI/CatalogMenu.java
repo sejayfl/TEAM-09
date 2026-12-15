@@ -16,25 +16,23 @@ public class CatalogMenu {
         this.sc = sc;
     }
 
-    // MAIN MENU
-
     public void run() {
 git status
         int choice;
 
         do {
 
-            System.out.println("\n========== CATALOG MENU ==========");
-            System.out.println("1. Add Book");
-            System.out.println("2. Display All Books");
-            System.out.println("3. Sequential Search");
-            System.out.println("4. BST Search");
-            System.out.println("5. Iterative Binary Search");
-            System.out.println("6. Recursive Binary Search");
-            System.out.println("7. Sort Books");
-            System.out.println("8. Compare Sorting Algorithms");
-            System.out.println("9. Display Books Using BST");
-            System.out.println("0. Back to Main Menu");
+            System.out.println("\n>>>> CATALOG MENU <<<<");
+            System.out.println("1 -> Add Book");
+            System.out.println("2 -> Display All Books");
+            System.out.println("3 -> Sequential Search");
+            System.out.println("4 -> BST Search");
+            System.out.println("5 -> Iterative Binary Search");
+            System.out.println("6 -> Recursive Binary Search");
+            System.out.println("7 -> Sort Books");
+            System.out.println("8 -> Compare Sorting Algorithms");
+            System.out.println("9 -> Display Books Using BST");
+            System.out.println("0 -> Back to Main Menu");
             System.out.print("Enter choice: ");
 
             choice = readInt();
@@ -78,7 +76,7 @@ git status
                     break;
 
                 case 0:
-                    System.out.println("Returning to Main Menu...");
+                    System.out.println("Returning to Main Menu...\n\n");
                     break;
 
                 default:
@@ -91,6 +89,7 @@ git status
 
     private void addBook() {
 
+        System.out.println("\n>>>> ADD BOOK <<<<");
         System.out.println("\n ADD BOOK ");
 
         System.out.print("Enter Book ID: ");
@@ -131,6 +130,7 @@ git status
 
     private void displayBooks() {
 
+        System.out.println("\n>>>> BOOK COLLECTION <<<<");
         System.out.println("\n BOOK COLLECTION ");
 
         Book[] books = catalog.getAllBooks();
@@ -205,6 +205,12 @@ git status
 
     private void sortBooks() {
 
+        System.out.println("\n>>>> SORT BOOKS <<<<");
+        System.out.println("1 -> Bubble Sort");
+        System.out.println("2 -> Selection Sort");
+        System.out.println("3 -> Insertion Sort");
+        System.out.println("4 -> Merge Sort");
+        System.out.println("5 -> Quick Sort");
         System.out.println("\n SORT BOOKS ");
         System.out.println("1. Bubble Sort");
         System.out.println("2. Selection Sort");
@@ -244,6 +250,7 @@ git status
                 return;
         }
 
+        System.out.println("\n>>>> SORTED BOOKS <<<<");
         System.out.println("\n SORTED BOOKS ");
 
         for (Book book : sortedBooks) {
@@ -254,6 +261,7 @@ git status
 
     private void displayBSTBooks() {
 
+        System.out.println("\n>>>> BST IN-ORDER DISPLAY <<<<");
         System.out.println("\n BST IN-ORDER DISPLAY ");
 
         Book[] books = catalog.inOrderBooks();

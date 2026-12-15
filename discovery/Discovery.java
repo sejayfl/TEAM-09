@@ -1,130 +1,75 @@
 package discovery;
+
 import AllDataStructures.LinkedList;
 import catalog.Book;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.InputMismatchException;
-import java.util.Scanner;
+import java.util.*;
 
 public class Discovery{
-   public static Scanner scan = new Scanner(System.in);
-   public void run(LinkedList<Book> books) {
-      int option = 0;
-      
-      while(true){
-         System.out.println("\n\n>>>> DISCOVERY <<<<");
-         System.out.println("1 -> Recommend from borrowing history  "+
-                          "\n2 -> Find books similar to a chosen book"+
-                          "\n0 -> Go back to Main Menu");
-      
-         System.out.print("Choose an option: ");
-         try{
-            option = scan.nextInt();
-            scan.nextLine();
-         }catch(InputMismatchException e){
-            System.out.println("\nInvalid input!\n");
-            scan.nextLine();
-            continue;
-         }
-         
-         switch(option){
-            case 1:
-               userRecommendations();
-               break;
-            case 2:
-               selectBook(books, scan);
-               break;
-            case 0:
-               System.out.println("\n");
-               return;
-            default:
-               System.out.println("\nInvalid input!\n");
-         }
+   private final Map<Integer, Book> books = new LinkedHashMap<>();
+   private ResourceGraph graph = new ResourceGraph();
+
+   public void loadBooks(LinkedList<Book> catalog){
+      books.clear();
+      graph = new ResourceGraph();
+      for(int i = 0; i < catalog.size(); i++){
+         Book book = catalog.get(i);
+         books.put(book.getBookId(), book);
+         graph.addBook(book);
       }
    }
-   
-   private void userRecommendations(){
-      
-   }
-   
-   private void selectBook(LinkedList<Book> books, Scanner scan){
-      int index = -1;
-      String selectedTitle = "";
-      
-      System.out.print("Enter Title: ");
-      selectedTitle = scan.nextLine();
-      
-      System.out.printf("\nSelected Title: %s\n",selectedTitle);
-      
-      
-      for (int i = 0;i <books.size();i++){
-         if (selectedTitle.equalsIgnoreCase(books.get(i).getTitle())){
-           index = i;
-           break;
-         }
+
+   public List<Book> findBooks(String input){
+      List<Book> matches = new ArrayList<>();
+      for(Book book : books.values()){
+         if(input.equals(String.valueOf(book.getBookId()))) return List.of(book);
+         if(book.getTitle().equalsIgnoreCase(input)) matches.add(book);
       }
-      
-      if(index != -1){
-         similarSelectedBook(books.get(index), books);
-      }else{
-         System.out.println("\n\nDoes not exist in the Catalog!");
-         return;
-      }
+      return matches;
    }
-   
-   private void similarSelectedBook(Book selectedBook,LinkedList<Book> books){
-      boolean recommended = false;
-      int index = 0;
-      
-      Recommendation[] recs = new Recommendation[books.size()];
-      
-      for(int i = 0;i < books.size();i++){
-         Book book = books.get(i);
-            if(book != null && book.getBookId() != selectedBook.getBookId()){
-               recs[index] = new Recommendation(book,scoreCandidate(selectedBook,book));
-               System.out.printf("\nBook: %-30s | Score: %d ",book.getTitle(),scoreCandidate(selectedBook,book));
-               index++;
-         }   
-         
+
+   public List<String> bfs(int id){
+      return graph.bfs(id);
+   }
+
+   public List<String> dfs(int id){
+      return graph.dfs(id);
+   }
+
+   public List<Recommendation> recommend(Book selected, Set<Integer> read){
+      RecommendationHeap heap = new RecommendationHeap(books.size());
+      for(Book candidate : books.values()){
+         int id = candidate.getBookId();
+         if(id == selected.getBookId() || read.contains(id)) continue;
+         int score = scoreCandidate(selected, candidate);
+         if(score > 0) heap.insert(new Recommendation(candidate, score));
       }
 
-      orderRecommendation(recs, index);
-      System.out.print("\nSimilar books: ");
-      for(Recommendation order : recs){
-         if(order != null && order.score != 0){
-         System.out.printf( "-> "+ order.book.getTitle() );
-         recommended = true;
-         }
+      List<Recommendation> matches = new ArrayList<>();
+      while(!heap.isEmpty()){
+         matches.add(heap.removeMax());
       }
-      if(!recommended)System.out.print("-> No Similar books in catalog ");
+      return matches;
    }
-   
-   public int scoreCandidate(Book selectedBook,Book book){
-      int score = 0;
-      if(selectedBook.getAuthor().equalsIgnoreCase(book.getAuthor())){
-         score += 2;
-      }
-      for(String tag : book.getTags()){
-         for(String selectedTag : selectedBook.getTags()){
-            if(tag.equalsIgnoreCase(selectedTag)){
-               score++;
-            }
-         }
-      }
-      
-      return score;
+
+   public String explain(Book selected, Book candidate){
+      List<String> reasons = new ArrayList<>();
+      if(sameAuthor(selected, candidate)) reasons.add("same author (+2)");
+      for(String tag : sharedTags(selected, candidate)) reasons.add(tag + " (+1)");
+      return String.join(", ", reasons);
    }
-   
-   public void orderRecommendation(Recommendation[] recs, int index){
-      
-      for(int i =0; i < index-1;i++){
-         for(int j = 0; j < index-1;j++){
-            if(recs[j].score < recs[j+1].score){
-               Recommendation temp = recs[j];
-               recs[j] = recs[j+1];
-               recs[j+1] = temp;
-            }
-         }
-      }
+
+   private boolean sameAuthor(Book a, Book b){
+      return a.getAuthor().trim().equalsIgnoreCase(b.getAuthor().trim());
+   }
+
+   private Set<String> sharedTags(Book a, Book b){
+      Set<String> tags = ResourceGraph.topics(a);
+      tags.retainAll(ResourceGraph.topics(b));
+      return tags;
+   }
+
+   public int scoreCandidate(Book selected, Book candidate){
+      int authorPoints = sameAuthor(selected, candidate) ? 2 : 0;
+      return authorPoints + sharedTags(selected, candidate).size();
    }
 }
