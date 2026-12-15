@@ -15,9 +15,7 @@ public class CatalogMenu {
         this.sc = sc;
     }
 
-    // =====================================
     // MAIN MENU
-    // =====================================
 
     public void run() {
 
@@ -132,9 +130,7 @@ public class CatalogMenu {
         }
     }
 
-    // =====================================
     // DISPLAY BOOKS
-    // =====================================
 
     private void displayBooks() {
 
@@ -154,9 +150,7 @@ public class CatalogMenu {
         System.out.println("Total Books: " + catalog.getBookCount());
     }
 
-    // =====================================
     // SEQUENTIAL SEARCH
-    // =====================================
 
     private void searchSequential() {
 
@@ -168,9 +162,7 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // =====================================
     // BST SEARCH
-    // =====================================
 
     private void searchBST() {
 
@@ -182,9 +174,7 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // =====================================
     // ITERATIVE BINARY SEARCH
-    // =====================================
 
     private void searchIterativeBinary() {
 
@@ -196,9 +186,7 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // =====================================
     // RECURSIVE BINARY SEARCH
-    // =====================================
 
     private void searchRecursiveBinary() {
 
@@ -210,9 +198,8 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // =====================================
     // DISPLAY SEARCH RESULT
-    // =====================================
+
 
     private void displaySearchResult(Book book) {
 
@@ -224,9 +211,7 @@ public class CatalogMenu {
         }
     }
 
-    // =====================================
     // SORT BOOKS
-    // =====================================
 
     private void sortBooks() {
 
@@ -276,9 +261,7 @@ public class CatalogMenu {
         }
     }
 
-    // =====================================
     // DISPLAY BST BOOKS
-    // =====================================
 
     private void displayBSTBooks() {
 
@@ -296,9 +279,7 @@ public class CatalogMenu {
         }
     }
 
-    // =====================================
     // SAFE INTEGER INPUT
-    // =====================================
 
     private int readInt() {
 
@@ -313,9 +294,7 @@ public class CatalogMenu {
         }
     }
 
-    // =====================================
     // STANDALONE TESTING
-    // =====================================
 
     public static void main(String[] args) {
 
