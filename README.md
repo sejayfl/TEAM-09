@@ -1,5 +1,10 @@
 # Library and Digital Archive Management System
 
+## Instructions
+1. Open the project in your preferred Java IDE.
+2. Locate and run Main.java.
+3. Follow the on-screen instructions to access the system's features.
+
 **Team 09 – Final Project**
 
 **Course:** Data Structures and Algorithms
