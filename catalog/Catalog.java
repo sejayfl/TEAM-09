@@ -13,9 +13,7 @@ public class Catalog {
         bst = new BinarySearchTree();
     }
 
-    // =====================================
     // ADD BOOK
-    // =====================================
 
     public boolean addBook(Book book) {
 
@@ -34,9 +32,7 @@ public class Catalog {
         return true;
     }
 
-    // =====================================
     // GET ALL BOOKS
-    // =====================================
 
     public Book[] getAllBooks() {
 
@@ -61,9 +57,7 @@ public class Catalog {
         return books.isEmpty();
     }
 
-    // =====================================
     // SEQUENTIAL SEARCH
-    // =====================================
 
     public Book sequentialSearch(int bookId) {
 
@@ -79,9 +73,7 @@ public class Catalog {
         return null;
     }
 
-    // =====================================
     // BINARY SEARCH TREE SEARCH
-    // =====================================
 
     public Book searchBST(int bookId) {
         return bst.search(bookId);
@@ -91,9 +83,7 @@ public class Catalog {
         return bst.inOrderBooks();
     }
 
-    // =====================================
     // ITERATIVE BINARY SEARCH
-    // =====================================
 
     public Book iterativeBinarySearch(int bookId) {
 
@@ -122,9 +112,7 @@ public class Catalog {
         return null;
     }
 
-    // =====================================
     // RECURSIVE BINARY SEARCH
-    // =====================================
 
     public Book recursiveBinarySearch(int bookId) {
 
@@ -161,9 +149,7 @@ public class Catalog {
         );
     }
 
-    // =====================================
     // BUBBLE SORT
-    // =====================================
 
     public Book[] bubbleSort(Book[] input) {
 
@@ -189,9 +175,7 @@ public class Catalog {
         return bubbleSort(getAllBooks());
     }
 
-    // =====================================
     // SELECTION SORT
-    // =====================================
 
     public Book[] selectionSort(Book[] input) {
 
@@ -222,9 +206,7 @@ public class Catalog {
         return selectionSort(getAllBooks());
     }
 
-    // =====================================
     // INSERTION SORT
-    // =====================================
 
     public Book[] insertionSort(Book[] input) {
 
@@ -252,9 +234,7 @@ public class Catalog {
         return insertionSort(getAllBooks());
     }
 
-    // =====================================
     // MERGE SORT
-    // =====================================
 
     public Book[] mergeSort(Book[] input) {
 
@@ -332,9 +312,7 @@ public class Catalog {
         }
     }
 
-    // =====================================
     // QUICK SORT
-    // =====================================
 
     public Book[] quickSort(Book[] input) {
 
@@ -385,9 +363,7 @@ public class Catalog {
         return i + 1;
     }
 
-    // =====================================
     // COMPARE SORTING ALGORITHMS
-    // =====================================
 
     public void compareSorts() {
 
