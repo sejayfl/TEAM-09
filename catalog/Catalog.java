@@ -13,7 +13,6 @@ public class Catalog {
         bst = new BinarySearchTree();
     }
 
-    // ADD RESOURCE
 
     public boolean addResource(Book resource) {
 
@@ -21,7 +20,6 @@ public class Catalog {
             return false;
         }
 
-        // Check for duplicate book ID
         if (bst.search(resource.getBookId()) != null) {
             return false;
         }
@@ -32,7 +30,6 @@ public class Catalog {
         return true;
     }
 
-    // GET ALL BOOKS
 
     public Book[] getAllBooks() {
 
@@ -57,7 +54,6 @@ public class Catalog {
         return books.isEmpty();
     }
 
-    // SEQUENTIAL SEARCH
 
     public Book sequentialSearch(int bookId) {
 
@@ -73,7 +69,6 @@ public class Catalog {
         return null;
     }
 
-    // BINARY SEARCH TREE SEARCH
 
     public Book findByAccession(int accessionNumber) {
         return bst.search(accessionNumber);
@@ -83,7 +78,6 @@ public class Catalog {
         return bst.inOrderBooks();
     }
 
-    // ITERATIVE BINARY SEARCH
 
     public Book binarySearchIterative(int bookId) {
 
@@ -112,7 +106,6 @@ public class Catalog {
         return null;
     }
 
-    // RECURSIVE BINARY SEARCH
 
     public Book binarySearchRecursive(int bookId) {
 
@@ -149,7 +142,6 @@ public class Catalog {
         );
     }
 
-    // BUBBLE SORT
 
     public Book[] bubbleSort(Book[] input) {
 
@@ -175,7 +167,6 @@ public class Catalog {
         return bubbleSort(getAllBooks());
     }
 
-    // SELECTION SORT
 
     public Book[] selectionSort(Book[] input) {
 
@@ -206,7 +197,6 @@ public class Catalog {
         return selectionSort(getAllBooks());
     }
 
-    // INSERTION SORT
 
     public Book[] insertionSort(Book[] input) {
 
@@ -312,7 +302,6 @@ public class Catalog {
         }
     }
 
-    // QUICK SORT
 
     public Book[] quickSort(Book[] input) {
 

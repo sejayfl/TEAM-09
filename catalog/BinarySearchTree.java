@@ -9,7 +9,6 @@ public class BinarySearchTree {
         root = null;
     }
 
-    // Insert a book
     public void insert(Book book) {
         root = insertRecursive(root, book);
     }
@@ -30,7 +29,6 @@ public class BinarySearchTree {
         return current;
     }
 
-    // Search for a book by ID
     public Book search(int bookId) {
         return searchRecursive(root, bookId);
     }
@@ -52,7 +50,6 @@ public class BinarySearchTree {
         return searchRecursive(current.right, bookId);
     }
 
-    // Display books in ascending ID order
     public Book[] inOrderBooks() {
 
         int count = countNodes(root);

@@ -88,13 +88,10 @@ public class CatalogMenu {
         } while (choice != 0);
     }
 
-    // =====================================
-    // ADD BOOK
-    // =====================================
 
     private void addBook() {
 
-        System.out.println("\n===== ADD BOOK =====");
+        System.out.println("\n ADD BOOK ");
 
         System.out.print("Enter Book ID: ");
         int id = readInt();
@@ -131,11 +128,10 @@ public class CatalogMenu {
         }
     }
 
-    // DISPLAY BOOKS
 
     private void displayBooks() {
 
-        System.out.println("\n===== BOOK COLLECTION =====");
+        System.out.println("\n BOOK COLLECTION ");
 
         Book[] books = catalog.getAllBooks();
 
@@ -151,7 +147,6 @@ public class CatalogMenu {
         System.out.println("Total Books: " + catalog.getBookCount());
     }
 
-    // SEQUENTIAL SEARCH
 
     private void searchSequential() {
 
@@ -163,7 +158,6 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // BST SEARCH
 
     private void searchBST() {
 
@@ -175,7 +169,6 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // ITERATIVE BINARY SEARCH
 
     private void searchIterativeBinary() {
 
@@ -187,7 +180,6 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // RECURSIVE BINARY SEARCH
 
     private void searchRecursiveBinary() {
 
@@ -199,7 +191,6 @@ public class CatalogMenu {
         displaySearchResult(result);
     }
 
-    // DISPLAY SEARCH RESULT
 
     private void displaySearchResult(Book book) {
 
@@ -211,11 +202,10 @@ public class CatalogMenu {
         }
     }
 
-    // SORT BOOKS
 
     private void sortBooks() {
 
-        System.out.println("\n===== SORT BOOKS =====");
+        System.out.println("\n SORT BOOKS ");
         System.out.println("1. Bubble Sort");
         System.out.println("2. Selection Sort");
         System.out.println("3. Insertion Sort");
@@ -254,18 +244,17 @@ public class CatalogMenu {
                 return;
         }
 
-        System.out.println("\n===== SORTED BOOKS =====");
+        System.out.println("\n SORTED BOOKS ");
 
         for (Book book : sortedBooks) {
             book.displayInfo();
         }
     }
 
-    // DISPLAY BST BOOKS
 
     private void displayBSTBooks() {
 
-        System.out.println("\n===== BST IN-ORDER DISPLAY =====");
+        System.out.println("\n BST IN-ORDER DISPLAY ");
 
         Book[] books = catalog.inOrderBooks();
 
@@ -279,7 +268,6 @@ public class CatalogMenu {
         }
     }
 
-    // SAFE INTEGER INPUT
 
     private int readInt() {
 
@@ -294,7 +282,6 @@ public class CatalogMenu {
         }
     }
 
-    // STANDALONE TESTING
 
     public static void main(String[] args) {
 
