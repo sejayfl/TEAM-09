@@ -1,6 +1,7 @@
 package UI;
+
+import borrowing.Borrowing;
 import discovery.Discovery;
-import UI.CatalogMenu;
 import catalog.Catalog;
 import java.util.*;
 
@@ -15,10 +16,15 @@ public class MainMenu{
       Catalog catalog = new Catalog();
       CatalogMenu catalogMenu = new CatalogMenu(catalog, scan);
       
+      Borrowing borrowing = new Borrowing(catalog);
+
+      BorrowingUI borrowingMenu = new BorrowingUI(borrowing, scan);
+      ReservationsUI reservationMenu = new ReservationsUI(borrowing, scan);
+      
       int option = 0;
             
       while(true){
-         System.out.println("WELCOME TO LIBRARY AND DIGITAL ARCHIVE MANAGEMENT SYSTEM");
+         System.out.println("DIGITAL LIBRARY AND ARCHIVE MANAGEMENT SYSTEM");
          System.out.println("1 -> Catalog  "+
                             "\n2 -> Reservations"+
                             "\n3 -> Borrowing & returns"+  
@@ -40,8 +46,10 @@ public class MainMenu{
                catalogMenu.run();
             break;
             case 2:
+                reservationMenu.run();
                break;
             case 3:
+                borrowingMenu.run();
                break;
             case 4:
                rec.run(catalog.getBooks());
