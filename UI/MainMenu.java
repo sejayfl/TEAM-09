@@ -1,7 +1,9 @@
 package UI;
 
+import data.SampleData;
 import borrowing.Borrowing;
 import catalog.Catalog;
+import data.SampleData;
 import java.util.*;
 
 public class MainMenu{
@@ -13,9 +15,10 @@ public class MainMenu{
    public void run(){
       Catalog catalog = new Catalog();
       CatalogMenu catalogMenu = new CatalogMenu(catalog, scan);
-      
       Borrowing borrowing = new Borrowing(catalog);
-
+      
+      SampleData.load(catalog, borrowing);
+      
       BorrowingUI borrowingMenu = new BorrowingUI(borrowing, scan);
       ReservationsUI reservationMenu = new ReservationsUI(borrowing, scan);
       
